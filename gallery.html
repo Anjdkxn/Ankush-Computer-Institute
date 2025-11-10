@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Ankush Computer Institute</title>
+  <style type="text/css">
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #ffd700;
+  --dark: #111;
+  --light: #fff;
+  --gradient: linear-gradient(135deg, #b8860b, #ffd700);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #111;
+  color: var(--light);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--gradient);
+  padding: 15px 30px;
+  color: var(--dark);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  transition: all 0.3s ease;
+}
+
+.nav-links li {
+  margin-left: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--light);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+    /* ===== GALLERY SECTION ===== */
+.gallery {
+  padding: 80px 20px;
+  text-align: center;
+  background: radial-gradient(circle at center, #1a1a1a 10%, #000 100%);
+}
+
+.gallery .section-title {
+  font-size: 2.5rem;
+  color: var(--light);
+  margin-bottom: 10px;
+}
+
+.gallery .section-title span {
+  color: var(--gold);
+  text-shadow: 0 0 15px var(--gold);
+}
+
+.gallery .section-subtitle {
+  color: #ccc;
+  margin-bottom: 50px;
+  font-size: 1rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease;
+  display: block;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+.gallery-item:hover {
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+  border-color: var(--gold);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .gallery .section-title {
+    font-size: 2rem;
+  }
+
+  .gallery-grid {
+    gap: 15px;
+  }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: linear-gradient(135deg, #111, #222);
+  color: #fff;
+  padding: 60px 20px 20px;
+  position: relative;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-col {
+  flex: 1 1 300px;
+  margin: 15px;
+}
+
+.footer-logo {
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.footer-col h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.footer p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: var(--gold);
+  padding-left: 5px;
+}
+
+.footer-col p i {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.social-links a {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  text-align: center;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: var(--gold);
+  border-radius: 50%;
+  margin-right: 8px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--gold);
+  color: #111;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: -100%;
+    width: 100%;
+    background: var(--gradient);
+    flex-direction: column;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-col {
+    margin-bottom: 30px;
+  }
+}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="navbar">
+    <div class="logo">Ankush Computer Institute</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section class="gallery">
+    <div class="container">
+      <h1 class="section-title">Our <span>Gallery</span></h1>
+      <p class="section-subtitle">Explore our institute moments, achievements, and creative work.</p>
+
+      <div class="gallery-grid">
+        <!-- 12 example images -->
+        <div class="gallery-item"><img src="lab.jpeg" alt="Lab"></div>
+        <div class="gallery-item"><img src="class.webp" alt="Students"></div>
+        <div class="gallery-item"><img src="work.jpg" alt="Coding Class"></div>
+        <div class="gallery-item"><img src="tech.jpg" alt="Tech"></div>
+        <div class="gallery-item"><img src="present.avif" alt="Presentation"></div>
+        <div class="gallery-item"><img src="design.webp" alt="Design"></div>
+        <div class="gallery-item"><img src="gradu.jpg" alt="Graduation"></div>
+        <div class="gallery-item"><img src="team.avif" alt="Team"></div>
+        <div class="gallery-item"><img src="mark.jpg" alt="Marketing"></div>
+        <div class="gallery-item"><img src="certi.jpg" alt="Certificate"></div>
+        <div class="gallery-item"><img src="coding.jpg" alt="Programming"></div>
+        <div class="gallery-item"><img src="class.webp" alt="Learning"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER SECTION ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-col">
+        <h2 class="footer-logo">Ankush Computer Institute</h2>
+        <p>Empowering students with advanced computer education and digital skills for a brighter tomorrow.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><i class="fa fa-map-marker"></i> Front of Bidhanu Bajar 209214, Hamirpur Main Road, Kanpur City</p>
+        <p><i class="fa fa-phone"></i> +91 9335435541</p>
+        <p><i class="fa fa-envelope"></i> rg936073@gmail.com</p>
+
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Ankush Computer Institute | All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Navbar Toggle =====
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+  </script>
+</body>
+</html>

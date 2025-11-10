@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Ankush Computer Institute</title>
+  <style type="text/css">
+     * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #ffd700;
+  --dark: #111;
+  --light: #fff;
+  --gradient: linear-gradient(135deg, #b8860b, #ffd700);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #111;
+  color: var(--light);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--gradient);
+  padding: 15px 30px;
+  color: var(--dark);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  transition: all 0.3s ease;
+}
+
+.nav-links li {
+  margin-left: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--light);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+    /* ===== ABOUT HERO ===== */
+.about-hero {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+    url('https://source.unsplash.com/1600x700/?technology,computer,education') center/cover no-repeat;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--light);
+  position: relative;
+}
+
+.about-hero-content h1 {
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.about-hero-content h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 15px var(--gold);
+}
+
+.about-hero-content p {
+  margin-top: 15px;
+  color: #ccc;
+  font-size: 1.1rem;
+}
+
+/* ===== ABOUT CONTENT ===== */
+.about-content {
+  padding: 80px 20px;
+  background: #111;
+}
+
+.about-content .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+.about-text {
+  flex: 1 1 500px;
+}
+
+.about-text h2 {
+  color: var(--light);
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-text h2 span {
+  color: var(--gold);
+}
+
+.about-text p {
+  color: #ccc;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.about-text ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.about-text ul li {
+  color: #ddd;
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.about-text ul li i {
+  color: var(--gold);
+  margin-right: 10px;
+}
+
+.about-image {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+/* ===== TEAM SECTION ===== */
+.team {
+  padding: 80px 20px;
+  background: radial-gradient(circle at center, #1a1a1a 10%, #000 100%);
+  text-align: center;
+}
+
+.team .section-title {
+  font-size: 2.5rem;
+  color: var(--light);
+  margin-bot
+}
+.team .team-grid .team-member img{
+  width: 350px;
+  height: 250px;
+}
+/* ===== FOOTER ===== */
+.footer {
+  background: linear-gradient(135deg, #111, #222);
+  color: #fff;
+  padding: 60px 20px 20px;
+  position: relative;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-col {
+  flex: 1 1 300px;
+  margin: 15px;
+}
+
+.footer-logo {
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.footer-col h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.footer p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: var(--gold);
+  padding-left: 5px;
+}
+
+.footer-col p i {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.social-links a {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  text-align: center;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: var(--gold);
+  border-radius: 50%;
+  margin-right: 8px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--gold);
+  color: #111;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: -100%;
+    width: 100%;
+    background: var(--gradient);
+    flex-direction: column;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-col {
+    margin-bottom: 30px;
+  }
+}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="navbar">
+    <div class="logo">Ankush Computer Institute</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== About Hero Section ===== -->
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <h1>About <span>Us</span></h1>
+      <p>Empowering students with computer education and digital excellence since our inception.</p>
+    </div>
+  </section>
+
+  <!-- ===== About Content Section ===== -->
+  <section class="about-content">
+    <div class="container">
+      <div class="about-text">
+        <h2>Welcome to <span>Ankush Computer Institute</span></h2>
+        <p>
+          At Ankush Computer Institute, we believe in transforming lives through technology education.
+          Our mission is to provide top-notch computer training, empowering students and professionals
+          to gain the skills required for the digital era.
+        </p>
+        <p>
+          From basic computer courses to advanced programming and digital marketing,
+          we focus on quality teaching, practical learning, and personal growth.
+          We take pride in creating a supportive environment that nurtures creativity, confidence, and career success.
+        </p>
+
+        <ul>
+          <li><i class="fa fa-check"></i> Certified and Experienced Trainers</li>
+          <li><i class="fa fa-check"></i> Practical, Job-Oriented Courses</li>
+          <li><i class="fa fa-check"></i> Modern Computer Labs</li>
+          <li><i class="fa fa-check"></i> 100% Placement Assistance</li>
+        </ul>
+      </div>
+
+      <div class="about-image">
+        <img src="college1.webp" alt="About Ankush Computer Institute">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Team Section ===== -->
+  <section class="team">
+    <div class="container">
+      <h2 class="section-title">Our <span>Team</span></h2>
+      <p class="section-subtitle">Meet the passionate professionals behind Ankush Computer Institute.</p>
+
+      <div class="team-grid">
+        <div class="team-member">
+          <img src="50.jpg" alt="Founder">
+          <h3>Ankush Gautam</h3>
+          <p>Founder & Director</p>
+        </div>
+
+        <div class="team-member">
+          <img src="neha.webp" alt="Instructor">
+          <h3>Neha Gupta</h3>
+          <p>Senior Instructor</p>
+        </div>
+
+        <div class="team-member">
+          <img src="web.png" alt="Trainer">
+          <h3>Rahul Verma</h3>
+          <p>Web Development Trainer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer Section ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-col">
+        <h2 class="footer-logo">Ankush Computer Institute</h2>
+        <p>Empowering students with computer knowledge and digital skills for a better tomorrow.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><i class="fa fa-map-marker"></i> Front of Bidhanu Bajar 209214, Hamirpur Main Road, Kanpur City</p>
+        <p><i class="fa fa-phone"></i> +91 9335435541</p>
+        <p><i class="fa fa-envelope"></i> rg936073@gmail.com</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Ankush Computer Institute | All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Navbar Toggle =====
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+  </script>
+</body>
+</html>

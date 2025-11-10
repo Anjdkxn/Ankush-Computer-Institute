@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ankush Computer Institute</title>
+  <style type="text/css">
+    /* Reset default margins and paddings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Golden theme */
+:root {
+  --gold: #FFD700;
+  --dark: #111;
+  --light: #fff;
+}
+
+/* Navigation Bar Styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b);
+  padding: 15px 30px;
+  color: var(--dark);
+  font-family: 'Poppins', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Logo Styling */
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--dark);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  transition: all 0.3s ease;
+}
+
+.nav-links li {
+  margin-left: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--light);
+}
+
+/* Mobile Menu Icon */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: -100%;
+    width: 100%;
+    background: linear-gradient(135deg, #b8860b, #ffd700);
+    flex-direction: column;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+}
+
+  /* ===== Hero Section ===== */
+.hero {
+  height: 100vh;
+  background: linear-gradient(135deg, #111 30%, #b8860b 90%);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--light);
+  font-family: 'Poppins', sans-serif;
+  padding: 0 20px;
+}
+
+/* Hero Content */
+.hero-content {
+  max-width: 700px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+}
+
+.hero-content h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #f0e6b6;
+}
+
+.btn {
+  background: var(--gold);
+  color: var(--dark);
+  padding: 12px 28px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.btn:hover {
+  background: #fff;
+  color: #b8860b;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 1);
+  transform: scale(1.05);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Responsive Styles ===== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: -100%;
+    width: 100%;
+    background: linear-gradient(135deg, #b8860b, #ffd700);
+    flex-direction: column;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+
+/* ===== Courses Section ===== */
+.courses {
+  background: #111;
+  color: var(--light);
+  font-family: 'Poppins', sans-serif;
+  padding: 80px 20px;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #222 10%, #000 100%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: var(--light);
+}
+
+.section-title span {
+  color: var(--gold);
+  text-shadow: 0 0 15px var(--gold);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 50px;
+}
+
+/* Course Grid */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Course Card */
+.course-card {
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card h2 {
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.course-card p {
+  font-size: 0.95rem;
+  color: #eee;
+  margin-bottom: 20px;
+}
+
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+  background: rgba(255, 215, 0, 0.1);
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #b8860b;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+}
+
+/* ===== Responsive Menu ===== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: -100%;
+    width: 100%;
+    background: var(--gradient);
+    flex-direction: column;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+}
+
+/* ===== Gallery Section ===== */
+.gallery-section {
+  background: #111;
+  color: var(--light);
+  font-family: 'Poppins', sans-serif;
+  padding: 80px 20px;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #222 10%, #000 100%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: var(--light);
+}
+
+.section-title span {
+  color: var(--gold);
+  text-shadow: 0 0 15px var(--gold);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 50px;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease;
+  filter: brightness(0.9);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  padding-top: 80px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-content {
+  display: block;
+  margin: auto;
+  max-width: 80%;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 0 20px var(--gold);
+  animation: fadeIn 0.4s ease;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  color: var(--gold);
+  font-size: 40px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close:hover {
+  color: var(--light);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Responsive Navbar ===== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: -100%;
+    width: 100%;
+    background: var(--gradient);
+    flex-direction: column;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+}
+
+/* ===== Footer Section ===== */
+.footer {
+  background: linear-gradient(135deg, #111, #222);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  padding: 60px 20px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle golden gradient overlay */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  z-index: 0;
+}
+
+/* Footer content container */
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  z-index: 1;
+  position: relative;
+}
+
+/* Each column */
+.footer-col {
+  flex: 1 1 300px;
+  margin: 15px;
+}
+
+.footer-logo {
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.footer p {
+  color: #ddd;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-col h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  position: relative;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: var(--gold);
+  padding-left: 5px;
+}
+
+/* Contact Icons */
+.footer-col p i {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+/* Social Links */
+.social-links {
+  margin-top: 15px;
+}
+
+.social-links a {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  text-align: center;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: var(--gold);
+  border-radius: 50%;
+  margin-right: 8px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--gold);
+  color: #111;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* Footer bottom */
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-col {
+    flex: 1 1 100%;
+    margin-bottom: 30px;
+  }
+
+  .social-links a {
+    margin: 5px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Ankush Computer Institute</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to <span>Ankush Computer Institute</span></h1>
+      <p>Empowering the next generation with world-class computer education and digital skills.</p>
+      <a href="courses.html" class="btn">Explore Courses</a>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="courses">
+    <div class="container">
+      <h1 class="section-title">Our <span>Courses</span></h1>
+      <p class="section-subtitle">Choose from a variety of computer courses designed to enhance your skills and career.</p>
+
+      <div class="course-grid">
+        <!-- Course Card 1 -->
+        <div class="course-card">
+          <h2>Basic Computer Course</h2>
+          <p>Learn computer fundamentals, MS Office, and digital basics for beginners.</p>
+          <a href="basic.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Course Card 2 -->
+        <div class="course-card">
+          <h2>Tally with GST</h2>
+          <p>Master Tally accounting software with hands-on GST implementation training.</p>
+          <a href="tally.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Course Card 3 -->
+        <div class="course-card">
+          <h2>Graphic Design</h2>
+          <p>Explore Photoshop, CorelDRAW, and Illustrator for creative digital design skills.</p>
+          <a href="graphic.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Course Card 4 -->
+        <div class="course-card">
+          <h2>Web Development</h2>
+          <p>Build modern, responsive websites using HTML, CSS, JavaScript, and frameworks.</p>
+          <a href="#" class="btn">Learn More</a>
+        </div>
+
+        <!-- Course Card 5 -->
+        <div class="course-card">
+          <h2>Programming Languages</h2>
+          <p>Learn C, C++, Java, and Python programming to kickstart your software career.</p>
+          <a href="#" class="btn">Learn More</a>
+        </div>
+
+        <!-- Course Card 6 -->
+        <div class="course-card">
+          <h2>Digital Marketing</h2>
+          <p>Gain expertise in SEO, social media, and online branding to grow any business.</p>
+          <a href="#" class="btn">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <div class="container">
+      <h1 class="section-title">Our <span>Gallery</span></h1>
+      <p class="section-subtitle">Take a look at our computer lab, classrooms, and student activities.</p>
+
+      <div class="gallery-grid">
+        <!-- Gallery Images -->
+        <div class="gallery-item"><img src="lab.jpeg" alt="Computer Lab"></div>
+        <div class="gallery-item"><img src="class.webp" alt="Classroom"></div>
+        <div class="gallery-item"><img src="coding.jpg" alt="Coding"></div>
+        <div class="gallery-item"><img src="training.webp" alt="Training"></div>
+        <div class="gallery-item"><img src="education.avif" alt="Education"></div>
+        <div class="gallery-item"><img src="team.avif" alt="Team"></div>
+        <div class="gallery-item"><img src="tech.jpg" alt="Technology"></div>
+        <div class="gallery-item"><img src="work.jpg" alt="Workshop"></div>
+        <div class="gallery-item"><img src="college.webp" alt="College"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+  </div>
+
+  <!-- ===== Footer Section ===== -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo & About -->
+    <div class="footer-col">
+      <h2 class="footer-logo">Ankush Computer Institute</h2>
+      <p>Empowering students with advanced computer knowledge, digital literacy, and career-ready skills for a brighter future.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p><i class="fa fa-map-marker"></i> Front of Bidhanu Bajar 209214, Hamirpur Main Road, Kanpur City</p>
+      <p><i class="fa fa-phone"></i> +91 9335435541</p>
+      <p><i class="fa fa-envelope"></i> rg936073@gmail.com</p>
+
+      <div class="social-links">
+        <a href="#"><i class="fa fa-facebook"></i></a>
+        <a href="#"><i class="fa fa-instagram"></i></a>
+        <a href="#"><i class="fa fa-twitter"></i></a>
+        <a href="#"><i class="fa fa-linkedin"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    <p>© 2025 Ankush Computer Institute| All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script>
+    // Mobile menu toggle
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Lightbox functionality
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.querySelector('.close');
+
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightbox.style.display = 'block';
+    lightboxImg.src = img.src;
+  });
+});
+
+closeBtn.addEventListener('click', () => {
+  lightbox.style.display = 'none';
+});
+
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) lightbox.style.display = 'none';
+});
+
+// Back-to-top button (optional)
+const backToTop = document.createElement('div');
+backToTop.innerHTML = '<i class="fa fa-arrow-up"></i>';
+backToTop.classList.add('back-to-top');
+document.body.appendChild(backToTop);
+
+window.addEventListener('scroll', () => {
+  backToTop.style.display = window.scrollY > 200 ? 'block' : 'none';
+});
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+  </script>
+</body>
+</html>
